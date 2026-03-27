@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AutoHire | Premium Car Rental Platform",
-  description: "Rent your dream car today. Choose from a wide range of premium and affordable vehicles.",
+  title: "lecorailbleu | Location de Voitures en Algérie",
+  description: "Agence de location de voitures premium en Algérie. Large gamme de véhicules neufs et services professionnels depuis plus de 10 ans.",
 };
 
 export default function RootLayout({

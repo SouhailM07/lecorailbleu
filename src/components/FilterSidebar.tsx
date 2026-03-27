@@ -43,7 +43,7 @@ export default function FilterSidebar() {
         <div className="space-y-6">
           <div className="flex justify-between items-end">
             <label className="text-xs font-black text-primary uppercase tracking-widest italic">Prix / Jour</label>
-            <span className="text-accent font-black italic">$50 - $500</span>
+            <span className="text-accent font-black italic">50 - 500 DZD</span>
           </div>
           <input
             type="range"

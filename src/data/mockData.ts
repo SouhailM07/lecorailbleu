@@ -19,8 +19,8 @@ export const CARS: Car[] = [
     name: "Model S Plaid",
     brand: "Tesla",
     type: "Berline Luxe",
-    price: 150,
-    image: "https://images.unsplash.com/photo-1617788131775-ceb10b230940?q=80&w=1000&auto=format&fit=crop",
+    price: 35000,
+    image: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?q=80&w=1000&auto=format&fit=crop",
     fuel: "Électrique",
     transmission: "Auto",
     seats: 5,
@@ -33,7 +33,7 @@ export const CARS: Car[] = [
     name: "911 Carrera",
     brand: "Porsche",
     type: "Sportive",
-    price: 250,
+    price: 45000,
     image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1000&auto=format&fit=crop",
     fuel: "Essence",
     transmission: "PDK",
@@ -47,7 +47,7 @@ export const CARS: Car[] = [
     name: "Range Rover Sport",
     brand: "Land Rover",
     type: "SUV Premium",
-    price: 180,
+    price: 28000,
     image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1000&auto=format&fit=crop",
     fuel: "Hybride",
     transmission: "Auto",
@@ -61,7 +61,7 @@ export const CARS: Car[] = [
     name: "Classe S",
     brand: "Mercedes-Benz",
     type: "Luxe",
-    price: 200,
+    price: 32000,
     image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=1000&auto=format&fit=crop",
     fuel: "Diesel",
     transmission: "Auto",
@@ -75,7 +75,7 @@ export const CARS: Car[] = [
     name: "A8",
     brand: "Audi",
     type: "Berline",
-    price: 160,
+    price: 24000,
     image: "https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?q=80&w=1000&auto=format&fit=crop",
     fuel: "Essence",
     transmission: "Auto",
@@ -89,7 +89,7 @@ export const CARS: Car[] = [
     name: "Model X",
     brand: "Tesla",
     type: "SUV Électrique",
-    price: 170,
+    price: 30000,
     image: "https://images.unsplash.com/photo-1526726538690-5cbf95642cb0?q=80&w=1000&auto=format&fit=crop",
     fuel: "Électrique",
     transmission: "Auto",
@@ -123,6 +123,14 @@ export const TESTIMONIALS = [
     rating: 4
   }
 ];
+
+export const CONTACT_INFO = {
+  brand: "lecorailbleu",
+  tagline: "AGENCE DE LOCATION DE VOITURES",
+  email: "contact@lecorailbleu.com",
+  phones: ["+213 (0) 550 69 66 66", "+213 (0) 560 46 62 39"],
+  address: "El Hamiz, Dar El Beida, Alger",
+};
 
 export const STATS = [
   { label: "Véhicules", value: "100+" },

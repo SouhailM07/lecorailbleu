@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Car, User, Smartphone } from "lucide-react";
+import { Menu, X, User, Smartphone } from "lucide-react";
+import Image from "next/image";
 
 const navItems = [
   { name: "Accueil", href: "/" },
@@ -35,13 +36,21 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
           {/* Logo */}
-          <Link href="/" className="flex items-center space-x-2 group">
-            <div className="bg-accent p-2.5 rounded-2xl group-hover:rotate-12 transition-all duration-300 shadow-lg shadow-accent/20">
-              <Car className="text-primary w-6 h-6" />
+          <Link href="/" className="flex items-center space-x-3 group">
+            <div className="relative w-12 h-12 bg-white rounded-2xl p-1 shadow-lg shadow-white/10 group-hover:rotate-6 transition-transform">
+               <Image 
+                 src="https://lecorailbleu.com/wp-content/uploads/2025/02/cropped-logo-removebg.png"
+                 alt="Le Corail Bleu"
+                 fill
+                 className="object-contain p-1"
+               />
             </div>
-            <span className={`text-2xl font-black tracking-tight ${scrolled ? 'text-white' : 'text-white'} transition-colors italic`}>
-              Auto<span className="text-accent">Hire</span>
-            </span>
+            <div className="flex flex-col">
+              <span className={`text-xl font-black tracking-tight ${scrolled ? 'text-white' : 'text-white'} transition-colors italic uppercase leading-none`}>
+                lecorailbleu
+              </span>
+              <span className="text-[8px] font-black text-white/40 uppercase tracking-[0.2em] mt-1">Location de Voitures</span>
+            </div>
           </Link>
 
           {/* Desktop Nav */}
@@ -53,7 +62,7 @@ export default function Navbar() {
                 className="text-sm font-bold text-white/70 hover:text-accent uppercase tracking-widest transition-all relative group"
               >
                 {item.name}
-                <span className="absolute -bottom-1 left-1.2 w-0 h-0.5 bg-accent transition-all group-hover:w-full"></span>
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all group-hover:w-full"></span>
               </Link>
             ))}
           </div>

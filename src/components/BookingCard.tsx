@@ -8,12 +8,12 @@ export default function BookingCard({ price }: { price: number }) {
     <div className="bg-white rounded-3xl border border-border shadow-premium p-8 sticky top-24">
       <div className="flex justify-between items-center mb-8 pb-6 border-b border-slate-100">
         <div>
-          <span className="text-3xl font-black text-primary">${price}</span>
-          <span className="text-muted font-bold text-sm ml-1">/ day</span>
+          <span className="text-3xl font-black text-primary italic uppercase tracking-tighter">{price} <span className="text-[10px] text-muted not-italic">DZD</span></span>
+          <span className="text-muted font-bold text-sm ml-1 italic tracking-widest uppercase">/ jour</span>
         </div>
-        <div className="bg-green-50 text-green-600 px-3 py-1 rounded-full text-xs font-bold flex items-center space-x-1">
+        <div className="bg-green-50 text-green-600 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center space-x-1">
           <CheckCircle className="w-3 h-3" />
-          <span>Available</span>
+          <span>Disponible</span>
         </div>
       </div>
 
@@ -21,22 +21,22 @@ export default function BookingCard({ price }: { price: number }) {
         {/* Date Selection */}
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-2">
-            <label className="text-[10px] font-bold text-muted uppercase tracking-wider">Pickup Date</label>
+            <label className="text-[10px] font-black text-muted uppercase tracking-[0.2em] italic">Date de Départ</label>
             <div className="relative">
               <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-accent" />
               <input 
                 type="date" 
-                className="w-full bg-slate-50 border-none rounded-xl h-11 pl-10 pr-4 text-xs font-medium focus:ring-2 focus:ring-accent outline-none"
+                className="w-full bg-slate-50 border-none rounded-xl h-11 pl-10 pr-4 text-xs font-bold focus:ring-2 focus:ring-accent outline-none uppercase tracking-widest"
               />
             </div>
           </div>
           <div className="space-y-2">
-            <label className="text-[10px] font-bold text-muted uppercase tracking-wider">Return Date</label>
+            <label className="text-[10px] font-black text-muted uppercase tracking-[0.2em] italic">Date de Retour</label>
             <div className="relative">
-              <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-300" />
               <input 
                 type="date" 
-                className="w-full bg-slate-50 border-none rounded-xl h-11 pl-10 pr-4 text-xs font-medium focus:ring-2 focus:ring-accent outline-none"
+                className="w-full bg-slate-50 border-none rounded-xl h-11 pl-10 pr-4 text-xs font-bold focus:ring-2 focus:ring-accent outline-none uppercase tracking-widest"
               />
             </div>
           </div>
@@ -44,19 +44,19 @@ export default function BookingCard({ price }: { price: number }) {
 
         {/* Location Selection */}
         <div className="space-y-2">
-          <label className="text-[10px] font-bold text-muted uppercase tracking-wider">Pickup Location</label>
+          <label className="text-[10px] font-black text-muted uppercase tracking-[0.2em] italic">Lieu de Prise en Charge</label>
           <div className="relative">
             <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-accent" />
-            <select className="w-full bg-slate-50 border-none rounded-xl h-11 pl-10 pr-4 text-xs font-medium focus:ring-2 focus:ring-accent outline-none cursor-pointer">
-              <option>San Francisco Airport</option>
-              <option>Los Angeles Downtown</option>
-              <option>Miami Beach</option>
+            <select className="w-full bg-slate-50 border-none rounded-xl h-11 pl-10 pr-4 text-[10px] font-black uppercase tracking-widest focus:ring-2 focus:ring-accent outline-none cursor-pointer appearance-none">
+              <option>El Hamiz, Alger</option>
+              <option>Aéroport d'Alger</option>
+              <option>Alger Centre</option>
             </select>
           </div>
         </div>
 
         {/* Insurance Checkbox */}
-        <label className="flex items-center space-x-3 p-4 rounded-2xl bg-slate-50 group cursor-pointer border border-transparent hover:border-accent transition-all">
+        <label className="flex items-center space-x-4 p-5 rounded-[2rem] bg-slate-50 group cursor-pointer border border-transparent hover:border-accent transition-all duration-300">
           <div className="relative flex items-center">
             <input 
               type="checkbox" 
@@ -64,39 +64,39 @@ export default function BookingCard({ price }: { price: number }) {
             />
           </div>
           <div className="flex-1">
-            <p className="text-xs font-bold text-primary group-hover:text-accent transition-colors">Premium Insurance</p>
-            <p className="text-[10px] text-muted">Full collision & theft coverage (+$15/day)</p>
+            <p className="text-[10px] font-black text-primary uppercase tracking-widest group-hover:text-accent transition-colors italic">Assurance Premium</p>
+            <p className="text-[9px] text-muted font-bold uppercase tracking-tight">Couverture totale (+500 DZD/jour)</p>
           </div>
           <ShieldCheck className="w-5 h-5 text-accent opacity-50" />
         </label>
       </div>
 
       {/* Summary */}
-      <div className="bg-slate-50 p-4 rounded-2xl space-y-3 mb-8">
-        <div className="flex justify-between text-xs font-medium">
-          <span className="text-muted">Total for 3 days</span>
-          <span className="text-primary font-bold">${price * 3}</span>
+      <div className="bg-slate-50 p-6 rounded-[2rem] space-y-4 mb-8 border border-slate-100">
+        <div className="flex justify-between text-[10px] font-black uppercase tracking-widest">
+          <span className="text-muted italic">Total pour 3 jours</span>
+          <span className="text-primary">{price * 3} DZD</span>
         </div>
-        <div className="flex justify-between text-xs font-medium">
-          <span className="text-muted">Taxes & Fees</span>
-          <span className="text-primary font-bold">$45.00</span>
+        <div className="flex justify-between text-[10px] font-black uppercase tracking-widest">
+          <span className="text-muted italic">Frais & Taxes</span>
+          <span className="text-primary">1 500 DZD</span>
         </div>
-        <div className="pt-3 border-t border-slate-200 flex justify-between items-center">
-          <span className="text-sm font-bold text-primary uppercase tracking-tight">Estimated Total</span>
-          <span className="text-xl font-black text-accent">${price * 3 + 45}</span>
+        <div className="pt-4 border-t border-slate-200 flex justify-between items-center">
+          <span className="text-xs font-black text-primary uppercase tracking-[0.2em] italic">Total Estimé</span>
+          <span className="text-2xl font-black text-accent italic">{price * 3 + 1500} DZD</span>
         </div>
       </div>
 
       <motion.button
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
-        className="w-full bg-primary text-white py-4 rounded-xl font-bold text-sm shadow-premium hover:bg-secondary transition-all flex items-center justify-center space-x-2"
+        className="w-full bg-primary text-white py-5 rounded-3xl font-black text-xs uppercase tracking-[0.3em] shadow-premium hover:bg-black transition-all flex items-center justify-center space-x-3 italic"
       >
-        <span>Confirm Booking</span>
+        <span>Confirmer la Réservation</span>
       </motion.button>
-      <p className="text-[10px] text-center text-muted mt-4 flex items-center justify-center space-x-1">
-        <Info className="w-3 h-3" />
-        <span>No credit card required to reserve</span>
+      <p className="text-[9px] text-center text-muted mt-6 flex items-center justify-center space-x-2 font-black uppercase tracking-widest">
+        <Info className="w-3 h-3 text-accent" />
+        <span>Aucune carte de crédit requise</span>
       </p>
     </div>
   );

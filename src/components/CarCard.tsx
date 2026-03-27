@@ -62,7 +62,7 @@ export default function CarCard({
             <h3 className="text-2xl font-black text-primary italic uppercase tracking-tighter">{name}</h3>
           </div>
           <div className="text-right">
-            <p className="text-2xl font-black text-primary">${price}</p>
+            <p className="text-2xl font-black text-primary italic">{price} DZD</p>
             <p className="text-[10px] font-black text-muted uppercase tracking-widest">/ jour</p>
           </div>
         </div>

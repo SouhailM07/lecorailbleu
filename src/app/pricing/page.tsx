@@ -102,7 +102,7 @@ export default function PricingPage() {
                 </div>
 
                 <div className="flex items-baseline">
-                  <span className="text-6xl font-black text-primary italic">${plan.price}</span>
+                  <span className="text-6xl font-black text-primary italic">{plan.price * 100} DZD</span>
                   <span className="text-muted font-black text-[10px] uppercase tracking-widest ml-4">/ JOUR</span>
                 </div>
 

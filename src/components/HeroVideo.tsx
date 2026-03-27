@@ -22,7 +22,7 @@ export default function HeroVideo() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(11,17,32,0.4)_100%)] z-10" />
 
       {/* Content Container */}
-      <div className="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center space-y-12 pb-32">
+      <div className="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center space-y-12">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -34,8 +34,8 @@ export default function HeroVideo() {
              <span className="text-[10px] font-black text-white uppercase tracking-[0.3em]">Excellence Automobile</span>
           </div>
           <h1 className="text-6xl md:text-8xl font-black text-white leading-tight italic uppercase tracking-tighter">
-            Louez <span className="text-accent">L'Inaccessible</span>. <br />
-            <span className="text-white/40">En un clic.</span>
+            lecorailbleu. <br />
+            <span className="text-white/40">Location de Voitures.</span>
           </h1>
           <p className="text-xl text-slate-300 max-w-2xl mx-auto font-medium leading-relaxed">
             Profitez d'une flotte exclusive de véhicules premium. 
