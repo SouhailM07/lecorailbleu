@@ -92,7 +92,7 @@ export default function CarDetailsPage({ params }: { params: Promise<{ id: strin
                   </div>
                   <div>
                     <p className="text-[10px] text-muted font-black uppercase tracking-widest">Fuel Type</p>
-                    <p className="text-sm font-bold text-primary">{car.fuelType}</p>
+                    <p className="text-sm font-bold text-primary">{car.fuel}</p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-4">
@@ -110,7 +110,7 @@ export default function CarDetailsPage({ params }: { params: Promise<{ id: strin
                   </div>
                   <div>
                     <p className="text-[10px] text-muted font-black uppercase tracking-widest">Capacity</p>
-                    <p className="text-sm font-bold text-primary">{car.capacity} Seats</p>
+                    <p className="text-sm font-bold text-primary">{car.seats} Seats</p>
                   </div>
                 </div>
               </div>

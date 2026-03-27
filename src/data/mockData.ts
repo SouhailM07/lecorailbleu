@@ -11,6 +11,7 @@ export interface Car {
   rating: number;
   reviews: number;
   description: string;
+  features: string[];
 }
 
 export const CARS: Car[] = [
@@ -26,7 +27,8 @@ export const CARS: Car[] = [
     seats: 5,
     rating: 4.9,
     reviews: 128,
-    description: "L'expérience de conduite ultime avec une accélération fulgurante et un confort inégalé."
+    description: "L'expérience de conduite ultime avec une accélération fulgurante et un confort inégalé.",
+    features: ["Autopilote", "Écran 17\"", "Toit Panoramique", "Système Audio Premium"]
   },
   {
     id: "2",
@@ -40,7 +42,8 @@ export const CARS: Car[] = [
     seats: 4,
     rating: 5.0,
     reviews: 85,
-    description: "Une icône de performance et de design, parfaite pour les amateurs de sensations fortes."
+    description: "Une icône de performance et de design, parfaite pour les amateurs de sensations fortes.",
+    features: ["Moteur Flat-6", "Echappement Sport", "Intérieur Cuir", "Chronographe"]
   },
   {
     id: "3",
@@ -54,7 +57,8 @@ export const CARS: Car[] = [
     seats: 5,
     rating: 4.8,
     reviews: 210,
-    description: "Allie luxe, capacité tout-terrain et présence imposante sur la route."
+    description: "Allie luxe, capacité tout-terrain et présence imposante sur la route.",
+    features: ["Suspension Pneumatique", "Terrain Response", "Toit Ouvrant", "Sièges Chauffants"]
   },
   {
     id: "4",
@@ -68,7 +72,8 @@ export const CARS: Car[] = [
     seats: 5,
     rating: 4.9,
     reviews: 145,
-    description: "Le summum du confort et de la technologie pour vos déplacements professionnels."
+    description: "Le summum du confort et de la technologie pour vos déplacements professionnels.",
+    features: ["MBUX Hyperscreen", "Massage des Sièges", "Eclairage d'Ambiance", "Fermeture Soft-Close"]
   },
   {
     id: "5",
@@ -82,7 +87,8 @@ export const CARS: Car[] = [
     seats: 5,
     rating: 4.7,
     reviews: 98,
-    description: "Une berline sophistiquée offrant une conduite fluide et un intérieur high-tech."
+    description: "Une berline sophistiquée offrant une conduite fluide et un intérieur high-tech.",
+    features: ["Virtual Cockpit", "Quattro", "Matrix LED", "Assistant de Conduite"]
   },
   {
     id: "6",
@@ -96,7 +102,8 @@ export const CARS: Car[] = [
     seats: 7,
     rating: 4.8,
     reviews: 156,
-    description: "Portes papillon emblématiques et espace généreux pour toute la famille."
+    description: "Portes papillon emblématiques et espace généreux pour toute la famille.",
+    features: ["Portes Falcon", "7 Places", "Ludicrous Mode", "HEPA Filter"]
   }
 ];
 
