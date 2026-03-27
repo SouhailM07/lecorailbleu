@@ -1,95 +1,102 @@
 "use client";
 
+import { motion } from "framer-motion";
+import { Fuel, Shield, Users, Star, ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Star, Fuel, Settings, Users, ArrowRight } from "lucide-react";
 
 interface CarCardProps {
   id: string;
   name: string;
+  brand: string;
   type: string;
-  image: string;
   price: number;
-  rating: number;
+  image: string;
+  fuel: string;
   transmission: string;
-  fuelType: string;
-  capacity?: number;
+  seats: number;
+  rating: number;
+  reviews: number;
 }
 
 export default function CarCard({
   id,
   name,
+  brand,
   type,
-  image,
   price,
-  rating,
+  image,
+  fuel,
   transmission,
-  fuelType,
-  capacity = 4,
+  seats,
+  rating,
+  reviews,
 }: CarCardProps) {
   return (
-    <motion.div
-      whileHover={{ y: -8 }}
-      className="bg-white rounded-3xl overflow-hidden shadow-soft hover:shadow-premium transition-all duration-300 border border-border group"
-    >
+    <div className="group bg-white rounded-[2.5rem] border border-slate-100 overflow-hidden shadow-soft hover:shadow-premium transition-all duration-500 flex flex-col h-full hover-lift">
       {/* Image Container */}
-      <div className="relative h-48 w-full bg-slate-100 overflow-hidden">
+      <div className="relative h-64 overflow-hidden">
         <Image
           src={image}
-          alt={name}
+          alt={`${brand} ${name}`}
           fill
-          className="object-contain p-4 group-hover:scale-110 transition-transform duration-500"
+          className="object-cover transition-transform duration-700 group-hover:scale-110"
         />
-        <div className="absolute top-4 right-4 bg-white/80 backdrop-blur-md px-3 py-1 rounded-full flex items-center space-x-1 shadow-sm">
-          <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-          <span className="text-sm font-bold text-primary">{rating}</span>
+        <div className="absolute top-6 left-6 flex space-x-2">
+           <span className="bg-primary/80 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full border border-white/10">
+              {type}
+           </span>
         </div>
-        <div className="absolute top-4 left-4 bg-accent/90 text-white px-3 py-1 rounded-full text-xs font-semibold">
-          {type}
+        <div className="absolute top-6 right-6">
+           <div className="bg-accent text-primary p-3 rounded-2xl shadow-lg shadow-accent/20 transition-transform group-hover:rotate-12">
+              <ArrowUpRight className="w-5 h-5" />
+           </div>
         </div>
       </div>
 
       {/* Content */}
-      <div className="p-6">
-        <div className="flex justify-between items-start mb-4">
+      <div className="p-8 flex flex-col flex-grow space-y-6">
+        <div className="flex justify-between items-start">
           <div>
-            <h3 className="text-lg font-bold text-primary group-hover:text-accent transition-colors">
-              {name}
-            </h3>
-            <p className="text-muted text-sm font-medium">Daily Rental</p>
+            <p className="text-[10px] font-black text-accent uppercase tracking-[0.2em] mb-1">{brand}</p>
+            <h3 className="text-2xl font-black text-primary italic uppercase tracking-tighter">{name}</h3>
           </div>
           <div className="text-right">
-            <span className="text-2xl font-bold text-primary">${price}</span>
-            <span className="text-muted text-sm">/day</span>
+            <p className="text-2xl font-black text-primary">${price}</p>
+            <p className="text-[10px] font-black text-muted uppercase tracking-widest">/ jour</p>
           </div>
         </div>
 
-        {/* Specs */}
-        <div className="grid grid-cols-3 gap-4 py-4 border-y border-border mb-6">
-          <div className="flex flex-col items-center space-y-1">
-            <Fuel className="w-5 h-5 text-accent" />
-            <span className="text-[10px] text-muted font-bold uppercase tracking-wider">{fuelType}</span>
+        {/* Specs Grid */}
+        <div className="grid grid-cols-3 gap-2 py-4 border-y border-slate-50">
+          <div className="flex flex-col items-center justify-center p-3 rounded-2xl bg-slate-50 space-y-2">
+            <Fuel className="w-4 h-4 text-accent" />
+            <span className="text-[9px] font-black text-primary uppercase tracking-widest">{fuel}</span>
           </div>
-          <div className="flex flex-col items-center space-y-1">
-            <Settings className="w-5 h-5 text-accent" />
-            <span className="text-[10px] text-muted font-bold uppercase tracking-wider">{transmission}</span>
+          <div className="flex flex-col items-center justify-center p-3 rounded-2xl bg-slate-50 space-y-2">
+            <Shield className="w-4 h-4 text-accent" />
+            <span className="text-[9px] font-black text-primary uppercase tracking-widest">{transmission}</span>
           </div>
-          <div className="flex flex-col items-center space-y-1">
-            <Users className="w-5 h-5 text-accent" />
-            <span className="text-[10px] text-muted font-bold uppercase tracking-wider">{capacity} seats</span>
+          <div className="flex flex-col items-center justify-center p-3 rounded-2xl bg-slate-50 space-y-2">
+            <Users className="w-4 h-4 text-accent" />
+            <span className="text-[9px] font-black text-primary uppercase tracking-widest">{seats} PL.</span>
           </div>
         </div>
 
-        {/* Action */}
-        <Link
-          href={`/cars/${id}`}
-          className="flex items-center justify-center space-x-2 w-full bg-slate-50 text-primary py-3 rounded-xl font-bold hover:bg-primary hover:text-white transition-all group/btn"
-        >
-          <span>View Details</span>
-          <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-        </Link>
+        <div className="flex items-center justify-between pt-2">
+          <div className="flex items-center space-x-2">
+            <Star className="w-4 h-4 text-accent fill-accent" />
+            <span className="font-black text-sm text-primary">{rating}</span>
+            <span className="text-muted text-[10px] font-bold uppercase">({reviews} avis)</span>
+          </div>
+          <Link 
+            href={`/cars/${id}`}
+            className="text-[10px] font-black text-primary uppercase tracking-widest border-b border-accent hover:text-accent transition-colors"
+          >
+            Détails
+          </Link>
+        </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

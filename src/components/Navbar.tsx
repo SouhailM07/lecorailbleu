@@ -3,13 +3,12 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Car, User, Search, ShoppingBag } from "lucide-react";
+import { Menu, X, Car, User, Smartphone } from "lucide-react";
 
 const navItems = [
-  { name: "Home", href: "/" },
-  { name: "Cars", href: "/cars" },
-  { name: "Pricing", href: "/pricing" },
-  { name: "About", href: "/about" },
+  { name: "Accueil", href: "/" },
+  { name: "Véhicules", href: "/cars" },
+  { name: "Services", href: "/#services" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -27,50 +26,52 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        scrolled ? "glass-morphism py-3 shadow-soft" : "bg-transparent py-5"
+      className={`fixed top-0 w-full z-50 transition-all duration-500 ${
+        scrolled 
+          ? "bg-primary/80 backdrop-blur-xl py-3 border-b border-white/10 shadow-premium" 
+          : "bg-transparent py-6"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2 group">
-            <div className="bg-accent p-2 rounded-xl group-hover:rotate-12 transition-transform">
-              <Car className="text-white w-6 h-6" />
+            <div className="bg-accent p-2.5 rounded-2xl group-hover:rotate-12 transition-all duration-300 shadow-lg shadow-accent/20">
+              <Car className="text-primary w-6 h-6" />
             </div>
-            <span className="text-2xl font-bold tracking-tight text-primary">
+            <span className={`text-2xl font-black tracking-tight ${scrolled ? 'text-white' : 'text-white'} transition-colors italic`}>
               Auto<span className="text-accent">Hire</span>
             </span>
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-10">
             {navItems.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-sm font-medium text-muted hover:text-accent transition-colors relative group"
+                className="text-sm font-bold text-white/70 hover:text-accent uppercase tracking-widest transition-all relative group"
               >
                 {item.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all group-hover:w-full"></span>
+                <span className="absolute -bottom-1 left-1.2 w-0 h-0.5 bg-accent transition-all group-hover:w-full"></span>
               </Link>
             ))}
           </div>
 
           {/* Actions */}
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden md:flex items-center space-x-6">
             <Link
               href="/auth"
-              className="text-sm font-medium text-primary hover:text-accent transition-colors flex items-center space-x-1"
+              className="text-sm font-bold text-white/80 hover:text-white transition-colors flex items-center space-x-2 border-r border-white/20 pr-6"
             >
-              <User className="w-4 h-4" />
-              <span>Login</span>
+              <User className="w-4 h-4 text-accent" />
+              <span>Connexion</span>
             </Link>
             <Link
               href="/cars"
-              className="bg-primary text-white px-6 py-2.5 rounded-xl text-sm font-semibold hover:bg-secondary transition-all hover:shadow-premium transform hover:-translate-y-0.5"
+              className="bg-accent text-primary px-8 py-3 rounded-2xl text-xs font-black uppercase tracking-widest hover:scale-105 transition-all shadow-lg shadow-accent/20 active:scale-95 bg-gradient-to-r from-accent to-[#4ADE80]"
             >
-              Book Now
+              Réserver
             </Link>
           </div>
 
@@ -78,9 +79,9 @@ export default function Navbar() {
           <div className="md:hidden flex items-center">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-primary hover:text-accent transition-colors"
+              className="text-white hover:text-accent transition-colors"
             >
-              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {isOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
             </button>
           </div>
         </div>
@@ -90,40 +91,56 @@ export default function Navbar() {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-t border-border overflow-hidden"
+            initial={{ opacity: 0, x: "100%" }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: "100%" }}
+            transition={{ type: "spring", damping: 25, stiffness: 200 }}
+            className="fixed inset-0 top-0 h-screen w-full bg-primary/98 backdrop-blur-2xl z-50 overflow-hidden md:hidden"
           >
-            <div className="px-4 pt-2 pb-6 space-y-1">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className="block px-3 py-4 text-base font-medium text-muted hover:text-accent border-b border-border last:border-0"
+             <div className="flex flex-col h-full items-center justify-center p-8 space-y-8">
+                <button 
                   onClick={() => setIsOpen(false)}
+                  className="absolute top-8 right-8 text-white/50 hover:text-white transition-colors"
                 >
-                  {item.name}
-                </Link>
-              ))}
-              <div className="pt-4 flex flex-col space-y-3">
-                <Link
-                  href="/auth"
-                  className="flex items-center justify-center space-x-2 px-3 py-3 text-base font-medium text-primary rounded-xl border border-border"
-                  onClick={() => setIsOpen(false)}
-                >
-                  <User className="w-5 h-5" />
-                  <span>Login</span>
-                </Link>
-                <Link
-                  href="/cars"
-                  className="flex items-center justify-center bg-primary text-white px-3 py-3 text-base font-medium rounded-xl"
-                  onClick={() => setIsOpen(false)}
-                >
-                  Book Now
-                </Link>
-              </div>
-            </div>
+                  <X className="w-8 h-8" />
+                </button>
+
+                {navItems.map((item) => (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    className="text-4xl font-black text-white hover:text-accent uppercase tracking-tighter italic transition-all"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+
+                <div className="pt-12 w-full flex flex-col space-y-4">
+                  <Link
+                    href="/auth"
+                    className="flex items-center justify-center space-x-2 px-8 py-5 text-xl font-bold text-white rounded-3xl border border-white/10 glass-dark"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    <User className="w-6 h-6 text-accent" />
+                    <span>Mon Compte</span>
+                  </Link>
+                  <Link
+                    href="/cars"
+                    className="flex items-center justify-center bg-accent text-primary px-8 py-5 text-xl font-black rounded-3xl uppercase tracking-widest shadow-xl shadow-accent/20"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    Réserver Maintenant
+                  </Link>
+                </div>
+                
+                <div className="absolute bottom-12 flex space-x-6">
+                   <div className="flex flex-col items-center">
+                      <Smartphone className="w-6 h-6 text-accent mb-2" />
+                      <span className="text-[10px] font-black uppercase text-white/30 tracking-widest">App Only</span>
+                   </div>
+                </div>
+             </div>
           </motion.div>
         )}
       </AnimatePresence>

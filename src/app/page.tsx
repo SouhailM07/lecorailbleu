@@ -1,20 +1,28 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { 
-  ArrowRight, 
   Shield, 
   Zap, 
   Headphones, 
   Calendar, 
-  CheckCircle2 
+  CheckCircle2,
+  Users,
+  Compass,
+  Star,
+  ArrowRight,
+  Phone,
+  MessageCircle
 } from "lucide-react";
-import SearchBar from "@/components/SearchBar";
-import CarCard from "@/components/CarCard";
+import HeroVideo from "@/components/HeroVideo";
+import BookingFormFloating from "@/components/BookingFormFloating";
+import HorizontalScroller from "@/components/HorizontalScroller";
 import TestimonialCard from "@/components/TestimonialCard";
-import { CARS, TESTIMONIALS } from "@/data/mockData";
+import FloatingQuickActions from "@/components/FloatingQuickActions";
+import StickyBookingBar from "@/components/StickyBookingBar";
+import { TESTIMONIALS, STATS } from "@/data/mockData";
+import Link from "next/link";
+import Image from "next/image";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -27,165 +35,141 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 30 },
   visible: { opacity: 1, y: 0 },
 };
 
 export default function Home() {
-  const featuredCars = CARS.slice(0, 3);
-
   return (
-    <div className="flex flex-col w-full">
-      {/* Hero Section */}
-      <section className="relative h-[90vh] flex items-center pt-20 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=2000&auto=format&fit=crop"
-            alt="Hero Background"
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/50 to-transparent"></div>
-        </div>
+    <div className="flex flex-col w-full bg-background relative">
+      <HeroVideo />
+      <BookingFormFloating />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-2xl space-y-8"
-          >
-            <div className="inline-flex items-center space-x-2 bg-accent/20 backdrop-blur-md border border-accent/20 px-4 py-2 rounded-full">
-              <Zap className="w-4 h-4 text-accent" />
-              <span className="text-xs font-bold text-accent uppercase tracking-widest">Premium Car Rental</span>
-            </div>
-            <h1 className="text-5xl md:text-7xl font-black text-white leading-[1.1]">
-              Rent Your <span className="gradient-text">Dream Car</span> Today
-            </h1>
-            <p className="text-lg text-slate-300 max-w-lg leading-relaxed">
-              Choose from a wide range of premium and affordable vehicles. 
-              Seamless booking, 24/7 support, and the best rates guaranteed.
-            </p>
-            <div className="flex flex-wrap gap-4 pt-4">
-              <Link
-                href="/cars"
-                className="bg-accent text-white px-8 py-4 rounded-2xl font-bold flex items-center space-x-2 shadow-lg shadow-accent/20 hover:scale-105 transition-transform"
-              >
-                <span>Browse Cars</span>
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-              <Link
-                href="/about"
-                className="bg-white/10 backdrop-blur-md text-white border border-white/20 px-8 py-4 rounded-2xl font-bold hover:bg-white/20 transition-all"
-              >
-                Learn More
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Search Bar Integration */}
-      <SearchBar />
-
-      {/* Featured Cars Section */}
-      <section className="py-24 bg-background">
+      {/* Quick Stats Section */}
+      <section className="py-20 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-            <div className="space-y-4">
-              <h2 className="text-xs font-black text-accent uppercase tracking-[0.2em]">Our Fleet</h2>
-              <h3 className="text-4xl font-black text-primary italic">Featured Vehicles</h3>
-            </div>
-            <Link 
-              href="/cars" 
-              className="group flex items-center space-x-2 text-primary font-bold hover:text-accent transition-colors pb-1 border-b-2 border-slate-100 hover:border-accent"
-            >
-              <span>View All Cars</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-
-          <motion.div
+          <motion.div 
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            viewport={{ once: true }}
+            className="grid grid-cols-2 md:grid-cols-4 gap-8"
           >
-            {featuredCars.map((car) => (
-              <motion.div key={car.id} variants={itemVariants}>
-                <CarCard {...car} />
+            {STATS.map((stat, i) => (
+              <motion.div 
+                key={i} 
+                variants={itemVariants}
+                className="flex flex-col items-center text-center space-y-2 p-8 rounded-3xl bg-white shadow-soft border border-slate-100 hover-lift"
+              >
+                <span className="text-4xl font-black text-primary italic uppercase tracking-tighter">{stat.value}</span>
+                <span className="text-[10px] font-black text-muted uppercase tracking-[0.2em]">{stat.label}</span>
               </motion.div>
             ))}
           </motion.div>
         </div>
       </section>
 
-      {/* Why Choose Us Section */}
-      <section className="py-24 bg-primary overflow-hidden relative">
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-accent/5 skew-x-12 translate-x-1/2"></div>
-        <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent/10 rounded-full blur-3xl -translate-x-1/2 translate-y-1/2"></div>
+      {/* Car Showcase Section */}
+      <HorizontalScroller />
 
+      {/* Services Section */}
+      <section id="services" className="py-32 bg-primary relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center space-y-6 mb-20">
+            <h2 className="text-xs font-black text-accent uppercase tracking-[0.3em]">Nos Services</h2>
+            <h3 className="text-5xl font-black text-white italic uppercase tracking-tighter">
+              Une Expérience <br />
+              <span className="gradient-text">Sans Compromis</span>
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {[
+              { icon: Compass, title: "Location Simple", desc: "Réservez votre véhicule en quelques clics via notre plateforme." },
+              { icon: Users, title: "Avec Chauffeur", desc: "Profitez d'un trajet serein avec nos chauffeurs professionnels." },
+              { icon: Shield, title: "Transfert Aéroport", desc: "Accueil personnalisé et ponctualité garantie pour vos vols." },
+              { icon: Headphones, title: "Service 24/7", desc: "Une assistance dédiée disponible à chaque instant de votre voyage." },
+            ].map((service, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
+                viewport={{ once: true }}
+                className="p-10 rounded-[2.5rem] glass-dark border-white/5 space-y-6 group hover:border-accent/30 transition-all duration-500"
+              >
+                <div className="w-14 h-14 bg-accent/20 rounded-2xl flex items-center justify-center group-hover:bg-accent transition-colors">
+                  <service.icon className="w-7 h-7 text-accent group-hover:text-primary transition-colors" />
+                </div>
+                <h4 className="text-xl font-bold text-white">{service.title}</h4>
+                <p className="text-slate-400 text-sm leading-relaxed">{service.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us Split Section */}
+      <section className="py-32 bg-white overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="space-y-10"
+              className="space-y-12"
             >
-              <div className="space-y-4">
-                <h2 className="text-xs font-black text-accent uppercase tracking-[0.2em]">Why Us</h2>
-                <h3 className="text-4xl md:text-5xl font-black text-white leading-tight">
-                  Driving Your <br />
-                  <span className="text-accent underline decoration-4 underline-offset-8">Satisfaction</span> Forward
+              <div className="space-y-6">
+                <h2 className="text-xs font-black text-accent uppercase tracking-[0.3em]">Pourquoi Nous ?</h2>
+                <h3 className="text-5xl font-black text-primary leading-tight italic uppercase tracking-tighter">
+                  L'excellence <br />
+                  <span className="text-accent underline decoration-8 underline-offset-8 decoration-accent/20">Redéfinie</span>
                 </h3>
               </div>
               
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
                 {[
-                  { icon: Shield, title: "Secure Booking", desc: "Your data and payments are always protected." },
-                  { icon: Zap, title: "Fast Delivery", desc: "Get your car delivered in under 60 minutes." },
-                  { icon: Headphones, title: "24/7 Support", desc: "Our team is always here to assist you." },
-                  { icon: Calendar, title: "Flexible Dates", desc: "Change or cancel your booking easily." },
-                ].map((item, i) => (
+                  { title: "Réservation Rapide", desc: "Validation en moins de 60 secondes." },
+                  { title: "Prix Transparents", desc: "Aucun frais caché, assurance incluse." },
+                  { title: "Support Client", desc: "Une équipe à votre écoute 24h/24." },
+                  { title: "Large Flotte", desc: "Plus de 100 modèles luxe et sport." },
+                ].map((point, i) => (
                   <div key={i} className="flex space-x-4">
-                    <div className="bg-white/10 p-3 rounded-2xl h-fit">
-                      <item.icon className="w-5 h-5 text-accent" />
+                    <div className="mt-1">
+                      <CheckCircle2 className="w-6 h-6 text-accent" />
                     </div>
-                    <div className="space-y-1">
-                      <h4 className="text-lg font-bold text-white">{item.title}</h4>
-                      <p className="text-slate-400 text-sm">{item.desc}</p>
+                    <div className="space-y-2">
+                       <h4 className="text-lg font-black text-primary uppercase tracking-tight italic">{point.title}</h4>
+                       <p className="text-muted-foreground text-sm font-medium">{point.desc}</p>
                     </div>
                   </div>
                 ))}
               </div>
+
+              <Link 
+                href="/about"
+                className="inline-flex items-center space-x-4 text-primary font-black uppercase tracking-widest group border-b-2 border-slate-100 pb-2 hover:border-accent transition-all"
+              >
+                 <span>Découvrir notre histoire</span>
+                 <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
+              </Link>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.8, rotate: 5 }}
-              whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              className="relative aspect-square lg:aspect-auto lg:h-[600px] w-full"
+              className="relative aspect-square lg:h-[700px] w-full"
             >
-              <div className="absolute inset-0 bg-accent rounded-[3rem] rotate-3 -z-10 shadow-premium"></div>
-              <div className="relative h-full w-full rounded-[3rem] overflow-hidden border-8 border-primary shadow-2xl">
+              <div className="absolute inset-4 border-2 border-accent/20 rounded-[4rem] -rotate-3 transition-transform group-hover:rotate-0" />
+              <div className="relative h-full w-full rounded-[4rem] overflow-hidden shadow-premium">
                 <Image
                   src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=1000&auto=format&fit=crop"
-                  alt="Quality Service"
+                  alt="Luxury Interior"
                   fill
                   className="object-cover"
                 />
-              </div>
-              <div className="absolute -bottom-10 -left-10 bg-white p-6 rounded-3xl shadow-premium border border-border hidden md:flex items-center space-x-4">
-                <div className="bg-green-100 p-3 rounded-2xl">
-                  <CheckCircle2 className="w-8 h-8 text-green-600" />
-                </div>
-                <div>
-                  <p className="text-3xl font-black text-primary">15k+</p>
-                  <p className="text-xs font-bold text-muted uppercase tracking-wider">Happy Clients</p>
-                </div>
               </div>
             </motion.div>
           </div>
@@ -193,61 +177,55 @@ export default function Home() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-24 bg-slate-50 overflow-hidden">
+      <section className="py-32 bg-slate-50 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center space-y-4 mb-20">
-            <h2 className="text-xs font-black text-accent uppercase tracking-[0.2em]">Client Stories</h2>
-            <h3 className="text-4xl font-black text-primary italic">What Renters Say</h3>
+          <div className="text-center space-y-6 mb-20">
+            <h2 className="text-xs font-black text-accent uppercase tracking-[0.3em]">Témoignages</h2>
+            <h3 className="text-5xl font-black text-primary italic uppercase tracking-tighter">Ils nous font confiance</h3>
           </div>
 
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          >
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {TESTIMONIALS.map((testimonial, i) => (
-              <motion.div key={i} variants={itemVariants}>
-                <TestimonialCard {...testimonial} />
-              </motion.div>
+              <TestimonialCard key={i} {...testimonial} />
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-accent rounded-[3rem] p-12 md:p-20 relative overflow-hidden shadow-premium group">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl group-hover:scale-150 transition-transform duration-700"></div>
+      {/* CTA Banner Section */}
+      <section className="py-32 px-4">
+        <div className="max-w-7xl mx-auto">
+          <div className="bg-primary rounded-[4rem] p-12 md:p-24 relative overflow-hidden shadow-premium text-center space-y-12">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-accent/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl opacity-50" />
+            <div className="absolute bottom-0 left-0 w-64 h-64 bg-accent/5 rounded-full translate-y-1/2 -translate-x-1/2 blur-3xl opacity-50" />
             
-            <div className="relative z-10 text-center space-y-10 max-w-3xl mx-auto">
-              <h2 className="text-4xl md:text-6xl font-black text-white leading-tight">
-                Ready to Experience <br /> the <span className="underline decoration-white/30">Road?</span>
+            <div className="relative z-10 space-y-6 max-w-3xl mx-auto">
+              <h2 className="text-5xl md:text-7xl font-black text-white italic leading-tight uppercase tracking-tighter">
+                Réservez <br />
+                <span className="text-accent underline decoration-8 underline-offset-8 decoration-accent/20">Maintenant</span>
               </h2>
-              <p className="text-white/80 text-lg font-medium">
-                Reserve your premium vehicle in less than 2 minutes. 
-                No credit card required for the initial reservation.
+              <p className="text-slate-400 text-xl font-medium">
+                Notre flotte vous attend. Contactez-nous pour une offre personnalisée.
               </p>
-              <div className="flex flex-wrap justify-center gap-6">
-                <Link
-                  href="/cars"
-                  className="bg-white text-accent px-10 py-5 rounded-2xl font-black text-lg shadow-xl hover:scale-105 transition-transform"
-                >
-                  Book My Car Now
-                </Link>
-                <Link
-                  href="/contact"
-                  className="bg-transparent text-white border-2 border-white/20 px-10 py-5 rounded-2xl font-black text-lg hover:bg-white/10 transition-colors"
-                >
-                  Contact Support
-                </Link>
-              </div>
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-8 relative z-10">
+              <button className="bg-accent text-primary px-12 py-6 rounded-[2rem] font-black text-xl hover:scale-105 active:scale-95 transition-all flex items-center space-x-4 shadow-xl shadow-accent/20 uppercase tracking-widest italic group">
+                <Phone className="w-6 h-6 group-hover:rotate-12 transition-transform" />
+                <span>Appeler</span>
+              </button>
+              <button className="bg-white/10 backdrop-blur-md text-white border border-white/20 px-12 py-6 rounded-[2rem] font-black text-xl hover:bg-white/20 active:scale-95 transition-all flex items-center space-x-4 shadow-xl uppercase tracking-widest italic group">
+                <MessageCircle className="w-6 h-6 group-hover:scale-110 transition-transform" />
+                <span>WhatsApp</span>
+              </button>
             </div>
           </div>
         </div>
       </section>
+
+      {/* UX Enhancements */}
+      <FloatingQuickActions />
+      <StickyBookingBar />
     </div>
   );
 }

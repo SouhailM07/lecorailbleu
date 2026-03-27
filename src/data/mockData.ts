@@ -1,104 +1,132 @@
-export const CARS = [
+export interface Car {
+  id: string;
+  name: string;
+  brand: string;
+  type: string;
+  price: number;
+  image: string;
+  fuel: string;
+  transmission: string;
+  seats: number;
+  rating: number;
+  reviews: number;
+  description: string;
+}
+
+export const CARS: Car[] = [
   {
     id: "1",
-    name: "Tesla Model S",
-    type: "Electric",
-    image: "https://images.unsplash.com/photo-1617788138017-80ad40651399?q=80&w=1000&auto=format&fit=crop",
-    price: 120,
+    name: "Model S Plaid",
+    brand: "Tesla",
+    type: "Berline Luxe",
+    price: 150,
+    image: "https://images.unsplash.com/photo-1617788131775-ceb10b230940?q=80&w=1000&auto=format&fit=crop",
+    fuel: "Électrique",
+    transmission: "Auto",
+    seats: 5,
     rating: 4.9,
-    transmission: "Automatic",
-    fuelType: "Electric",
-    capacity: 5,
-    description: "The Tesla Model S is an all-electric luxury sedan with industry-leading performance and range. Experience the future of driving with Autopilot, ultra-quiet cabin, and instant torque.",
-    features: ["Autopilot", "Glass Roof", "17-inch Touchscreen", "Zero Emissions", "Supercharging Support"],
+    reviews: 128,
+    description: "L'expérience de conduite ultime avec une accélération fulgurante et un confort inégalé."
   },
   {
     id: "2",
-    name: "BMW M4 Competition",
-    type: "Luxury",
-    image: "https://images.unsplash.com/photo-1617814076367-b757c93622c6?q=80&w=1000&auto=format&fit=crop",
-    price: 150,
-    rating: 4.8,
-    transmission: "Automatic",
-    fuelType: "Gasoline",
-    capacity: 4,
-    description: "Unmatched performance meets aggressive design. The BMW M4 Competition is engineered for those who demand precision, power, and luxury in every corner.",
-    features: ["M-Track Mode", "Harman Kardon Audio", "Carbon Fiber Trim", "Heated Seats", "Parking Assistant"],
+    name: "911 Carrera",
+    brand: "Porsche",
+    type: "Sportive",
+    price: 250,
+    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1000&auto=format&fit=crop",
+    fuel: "Essence",
+    transmission: "PDK",
+    seats: 4,
+    rating: 5.0,
+    reviews: 85,
+    description: "Une icône de performance et de design, parfaite pour les amateurs de sensations fortes."
   },
   {
     id: "3",
-    name: "Mercedes-Benz G-Class",
-    type: "SUVs",
-    image: "https://images.unsplash.com/photo-1520031441872-265e4ff70366?q=80&w=1000&auto=format&fit=crop",
-    price: 250,
-    rating: 5.0,
-    transmission: "Automatic",
-    fuelType: "Gasoline",
-    capacity: 5,
-    description: "The G-Class is an icon of luxury off-roading. Combining rugged capabilities with an ultra-premium leather interior and state-of-the-art technology.",
-    features: ["4MATIC AWD", "Burmester Surround Sound", "Ambient Lighting", "Off-road Screens", "Massage Seats"],
+    name: "Range Rover Sport",
+    brand: "Land Rover",
+    type: "SUV Premium",
+    price: 180,
+    image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1000&auto=format&fit=crop",
+    fuel: "Hybride",
+    transmission: "Auto",
+    seats: 5,
+    rating: 4.8,
+    reviews: 210,
+    description: "Allie luxe, capacité tout-terrain et présence imposante sur la route."
   },
   {
     id: "4",
-    name: "Audi e-tron GT",
-    type: "Electric",
-    image: "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?q=80&w=1000&auto=format&fit=crop",
-    price: 180,
-    rating: 4.7,
-    transmission: "Automatic",
-    fuelType: "Electric",
-    capacity: 4,
-    description: "The Audi e-tron GT is progress you can feel. A masterpiece of aerodynamic design and sustainable performance.",
-    features: ["e-torque vectoring", "Matrix LED Headlights", "Head-up Display", "Recycled Interior Materials", "Bang & Olufsen 3D"],
+    name: "Classe S",
+    brand: "Mercedes-Benz",
+    type: "Luxe",
+    price: 200,
+    image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=1000&auto=format&fit=crop",
+    fuel: "Diesel",
+    transmission: "Auto",
+    seats: 5,
+    rating: 4.9,
+    reviews: 145,
+    description: "Le summum du confort et de la technologie pour vos déplacements professionnels."
   },
   {
     id: "5",
-    name: "Porsche 911 Carrera",
-    type: "Convertible",
-    image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1000&auto=format&fit=crop",
-    price: 280,
-    rating: 4.9,
-    transmission: "Automatic",
-    fuelType: "Gasoline",
-    capacity: 2,
-    description: "The timeless silhouette of the 911. Pure driving pleasure with open-top capability and legendary handling precision.",
-    features: ["Sport Chrono Package", "PASM Suspension", "Bose Audio", "Nappa Leather", "Apple CarPlay"],
+    name: "A8",
+    brand: "Audi",
+    type: "Berline",
+    price: 160,
+    image: "https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?q=80&w=1000&auto=format&fit=crop",
+    fuel: "Essence",
+    transmission: "Auto",
+    seats: 5,
+    rating: 4.7,
+    reviews: 98,
+    description: "Une berline sophistiquée offrant une conduite fluide et un intérieur high-tech."
   },
   {
     id: "6",
-    name: "Toyota RAV4 Hybrid",
-    type: "Economy",
-    image: "https://images.unsplash.com/photo-1568844293986-ca9c4c908693?q=80&w=1000&auto=format&fit=crop",
-    price: 75,
-    rating: 4.5,
-    transmission: "Automatic",
-    fuelType: "Hybrid",
-    capacity: 5,
-    description: "Reliable, fuel-efficient, and versatile. The RAV4 Hybrid is the perfect companion for long road trips and city commutes alike.",
-    features: ["Hybrid SYNERGY Drive", "Adaptive Cruise Control", "Blind Spot Monitor", "Lane Departure Warning", "Touchscreen Navigation"],
-  },
+    name: "Model X",
+    brand: "Tesla",
+    type: "SUV Électrique",
+    price: 170,
+    image: "https://images.unsplash.com/photo-1526726538690-5cbf95642cb0?q=80&w=1000&auto=format&fit=crop",
+    fuel: "Électrique",
+    transmission: "Auto",
+    seats: 7,
+    rating: 4.8,
+    reviews: 156,
+    description: "Portes papillon emblématiques et espace généreux pour toute la famille."
+  }
 ];
 
 export const TESTIMONIALS = [
   {
-    name: "Sarah Johnson",
-    role: "Business Executive",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1887&auto=format&fit=crop",
-    rating: 5,
-    text: "The rental process was incredibly smooth. I booked a Tesla for a week and it was delivered right to my hotel in perfect condition.",
+    name: "Sarah Martin",
+    role: "Cheffe de projet",
+    content: "Une expérience impeccable du début à la fin. Le Model S était dans un état parfait.",
+    avatar: "https://i.pravatar.cc/150?u=sarah",
+    rating: 5
   },
   {
-    name: "Michael Chen",
-    role: "Travel Vlogger",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1887&auto=format&fit=crop",
-    rating: 5,
-    text: "Used AutoHire for our California coastal trip. The G-Wagon was a dream and the 24/7 support gave us total peace of mind.",
+    name: "Thomas Dubois",
+    role: "Entrepreneur",
+    content: "Service rapide et efficace. J'ai pu réserver ma Porsche en moins de 2 minutes.",
+    avatar: "https://i.pravatar.cc/150?u=thomas",
+    rating: 5
   },
   {
-    name: "Emma Williams",
-    role: "Regular Customer",
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=1887&auto=format&fit=crop",
-    rating: 4,
-    text: "Found the best prices here for electric cars. Clean cars, transparent pricing, and very friendly staff. Highly recommended!",
-  },
+    name: "Léa Bernard",
+    role: "Voyageuse",
+    content: "Le Range Rover a rendu notre voyage inoubliable. Confort royal et espace immense.",
+    avatar: "https://i.pravatar.cc/150?u=lea",
+    rating: 4
+  }
+];
+
+export const STATS = [
+  { label: "Véhicules", value: "100+" },
+  { label: "Clients Heureux", value: "15k+" },
+  { label: "Points de retrait", value: "50+" },
+  { label: "Support 24/7", value: "Oui" }
 ];

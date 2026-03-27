@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Mail, Lock, User, Globe, Share2, MessageCircle, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Mail, Lock, User, Globe, Share2, ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -27,67 +27,67 @@ export default function AuthPage() {
             fill
             className="object-cover opacity-30"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent text-white focus:outline-none"></div>
         </div>
         
-        <div className="relative z-10 max-w-md text-center space-y-8 p-12">
+        <div className="relative z-10 max-w-lg text-center space-y-10 p-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-3xl inline-block"
+            className="bg-accent/10 backdrop-blur-md border border-accent/20 p-6 rounded-[2rem] inline-block shadow-xl shadow-accent/10"
           >
-            <CheckCircle2 className="w-12 h-12 text-accent" />
+            <CheckCircle2 className="w-14 h-14 text-accent" />
           </motion.div>
           
-          <h2 className="text-4xl md:text-5xl font-black text-white italic leading-tight">
-            The Journey <br />
-            Starts <span className="text-accent underline decoration-4 underline-offset-8">Here</span>.
+          <h2 className="text-5xl md:text-7xl font-black text-white italic leading-tight uppercase tracking-tighter">
+            L'Aventure <br />
+            Commence <span className="text-accent underline decoration-8 underline-offset-8 decoration-accent/20">Ici</span>.
           </h2>
-          <p className="text-slate-300 font-medium leading-relaxed">
-            Join thousands of satisfied travelers who choose AutoHire for their premium transport needs.
+          <p className="text-slate-400 font-medium text-lg italic max-w-sm mx-auto">
+            Rejoignez des milliers de voyageurs qui choisissent l'excellence pour leurs déplacements.
           </p>
           
-          <div className="grid grid-cols-2 gap-4">
-             <div className="bg-white/5 border border-white/10 p-4 rounded-2xl flex flex-col items-center">
-                <p className="text-2xl font-black text-white">5-Min</p>
-                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Setup</p>
+          <div className="grid grid-cols-2 gap-6">
+             <div className="bg-white/5 border border-white/10 p-6 rounded-3xl flex flex-col items-center space-y-2 backdrop-blur-sm">
+                <p className="text-3xl font-black text-white italic">5-Min</p>
+                <p className="text-[10px] text-accent font-black uppercase tracking-[0.2em]">Installation</p>
              </div>
-             <div className="bg-white/5 border border-white/10 p-4 rounded-2xl flex flex-col items-center">
-                <p className="text-2xl font-black text-white">No-Card</p>
-                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Reserve</p>
+             <div className="bg-white/5 border border-white/10 p-6 rounded-3xl flex flex-col items-center space-y-2 backdrop-blur-sm">
+                <p className="text-3xl font-black text-white italic">0-Carte</p>
+                <p className="text-[10px] text-accent font-black uppercase tracking-[0.2em]">Réservation</p>
              </div>
           </div>
         </div>
       </div>
 
       {/* Form Side (Right on Desktop) */}
-      <div className="flex-1 flex items-center justify-center p-6 md:p-12 lg:p-20">
+      <div className="flex-1 flex items-center justify-center p-8 md:p-16 lg:p-24 bg-white lg:bg-slate-50">
         <motion.div 
           initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
           className="w-full max-w-md space-y-12"
         >
           {/* Header */}
-          <div className="text-center lg:text-left space-y-4">
-            <h1 className="text-4xl font-black text-primary italic">
-              {mode === "login" ? "Welcome Back" : "Create Account"}
+          <div className="text-center lg:text-left space-y-6">
+            <h1 className="text-5xl font-black text-primary italic uppercase tracking-tighter">
+              {mode === "login" ? "Bon Retour" : "Créer un Compte"}
             </h1>
-            <p className="text-muted font-medium">
+            <p className="text-muted font-bold text-sm tracking-wide">
               {mode === "login" 
-                ? "Access your dashboard and manage your fleet rentals." 
-                : "Join the most premium car rental platform on the globe."}
+                ? "Accédez à votre espace membre et gérez vos réservations en cours." 
+                : "Rejoignez la plateforme de location de voitures la plus premium au monde."}
             </p>
           </div>
 
           {/* Social Auth */}
           <div className="grid grid-cols-2 gap-4">
-            <button className="flex items-center justify-center space-x-2 bg-white border border-border py-3 rounded-2xl font-bold text-primary hover:bg-slate-50 transition-colors shadow-soft">
-              <Globe className="w-5 h-5" />
-              <span className="text-sm">Google</span>
+            <button className="flex items-center justify-center space-x-3 bg-white border border-border py-4 rounded-2xl font-black text-primary hover:border-accent transition-all shadow-soft uppercase tracking-widest text-[10px]">
+              <Globe className="w-5 h-5 text-accent" />
+              <span>Google</span>
             </button>
-            <button className="flex items-center justify-center space-x-2 bg-white border border-border py-3 rounded-2xl font-bold text-primary hover:bg-slate-50 transition-colors shadow-soft">
-              <Share2 className="w-5 h-5" />
-              <span className="text-sm">Facebook</span>
+            <button className="flex items-center justify-center space-x-3 bg-white border border-border py-4 rounded-2xl font-black text-primary hover:border-accent transition-all shadow-soft uppercase tracking-widest text-[10px]">
+              <Share2 className="w-5 h-5 text-accent" />
+              <span>Facebook</span>
             </button>
           </div>
 
@@ -95,55 +95,55 @@ export default function AuthPage() {
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-slate-200"></div>
             </div>
-            <div className="relative flex justify-center text-xs font-black uppercase tracking-widest">
-              <span className="bg-slate-50 px-4 text-muted">Or continue with</span>
+            <div className="relative flex justify-center text-[10px] font-black uppercase tracking-[0.3em]">
+              <span className="bg-slate-50 lg:bg-slate-50 px-6 text-muted">Ou continuer avec</span>
             </div>
           </div>
 
           {/* Actual Form */}
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-8">
             {mode === "register" && (
-              <div className="space-y-2">
-                <label className="text-[10px] font-black text-muted uppercase tracking-widest italic ml-1">Full Name</label>
+              <div className="space-y-3">
+                <label className="text-[10px] font-black text-muted uppercase tracking-[0.3em] ml-2">Nom Complet</label>
                 <div className="relative group">
-                  <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted group-focus-within:text-accent transition-colors" />
+                  <User className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-300 group-focus-within:text-accent transition-colors" />
                   <input 
                     type="text" 
-                    placeholder="John Doe"
+                    placeholder="Jean Dupont"
                     required
-                    className="w-full bg-white border border-border rounded-2xl h-14 pl-12 pr-4 text-sm font-bold focus:ring-2 focus:ring-accent outline-none shadow-soft group-focus-within:shadow-accent/5 transition-all"
+                    className="w-full bg-white border border-border rounded-2xl h-16 pl-14 pr-6 text-sm font-bold focus:ring-4 focus:ring-accent/10 focus:border-accent outline-none shadow-soft group-focus-within:shadow-accent/5 transition-all"
                   />
                 </div>
               </div>
             )}
             
-            <div className="space-y-2">
-              <label className="text-[10px] font-black text-muted uppercase tracking-widest italic ml-1">Email Address</label>
+            <div className="space-y-3">
+              <label className="text-[10px] font-black text-muted uppercase tracking-[0.3em] ml-2">Adresse Email</label>
               <div className="relative group">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted group-focus-within:text-accent transition-colors" />
+                <Mail className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-300 group-focus-within:text-accent transition-colors" />
                 <input 
                   type="email" 
-                  placeholder="name@company.com"
+                  placeholder="nom@exemple.com"
                   required
-                  className="w-full bg-white border border-border rounded-2xl h-14 pl-12 pr-4 text-sm font-bold focus:ring-2 focus:ring-accent outline-none shadow-soft group-focus-within:shadow-accent/5 transition-all"
+                  className="w-full bg-white border border-border rounded-2xl h-16 pl-14 pr-6 text-sm font-bold focus:ring-4 focus:ring-accent/10 focus:border-accent outline-none shadow-soft group-focus-within:shadow-accent/5 transition-all"
                 />
               </div>
             </div>
 
-            <div className="space-y-2">
-              <div className="flex justify-between items-center ml-1">
-                <label className="text-[10px] font-black text-muted uppercase tracking-widest italic">Password</label>
+            <div className="space-y-3">
+              <div className="flex justify-between items-center ml-2">
+                <label className="text-[10px] font-black text-muted uppercase tracking-[0.3em]">Mot de passe</label>
                 {mode === "login" && (
-                  <Link href="#" className="text-[10px] font-black text-accent uppercase tracking-widest hover:underline">Forgot?</Link>
+                  <Link href="#" className="text-[10px] font-black text-accent uppercase tracking-widest hover:underline">Oublié ?</Link>
                 )}
               </div>
               <div className="relative group">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted group-focus-within:text-accent transition-colors" />
+                <Lock className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-300 group-focus-within:text-accent transition-colors" />
                 <input 
                   type="password" 
                   placeholder="••••••••"
                   required
-                  className="w-full bg-white border border-border rounded-2xl h-14 pl-12 pr-4 text-sm font-bold focus:ring-2 focus:ring-accent outline-none shadow-soft group-focus-within:shadow-accent/5 transition-all"
+                  className="w-full bg-white border border-border rounded-2xl h-16 pl-14 pr-6 text-sm font-bold focus:ring-4 focus:ring-accent/10 focus:border-accent outline-none shadow-soft group-focus-within:shadow-accent/5 transition-all"
                 />
               </div>
             </div>
@@ -151,13 +151,13 @@ export default function AuthPage() {
             <button 
               type="submit"
               disabled={isLoading}
-              className="w-full bg-primary text-white py-4 rounded-2xl font-black text-sm shadow-premium hover:bg-secondary transition-all flex items-center justify-center space-x-2 relative overflow-hidden"
+              className="w-full bg-primary text-white py-5 rounded-2xl font-black text-xs uppercase tracking-[0.2em] shadow-premium hover:bg-black transition-all flex items-center justify-center space-x-3 active:scale-95 italic"
             >
               {isLoading ? (
-                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
               ) : (
                 <>
-                  <span>{mode === "login" ? "Sign In Now" : "Create My Account"}</span>
+                  <span>{mode === "login" ? "Se Connecter" : "Créer mon Compte"}</span>
                   <ArrowRight className="w-5 h-5" />
                 </>
               )}
@@ -165,14 +165,14 @@ export default function AuthPage() {
           </form>
 
           {/* Footer Toggle */}
-          <div className="text-center pt-8 italic">
-            <p className="text-sm font-bold text-muted">
-              {mode === "login" ? "Don't have an account?" : "Already a member?"}{" "}
+          <div className="text-center pt-8">
+            <p className="text-sm font-bold text-muted uppercase tracking-tight">
+              {mode === "login" ? "Pas encore membre ?" : "Déjà membre ?"}{" "}
               <button 
                 onClick={() => setMode(mode === "login" ? "register" : "login")}
-                className="text-accent hover:underline ml-1"
+                className="text-accent hover:underline font-black ml-1 uppercase"
               >
-                {mode === "login" ? "Get Started" : "Sign In"}
+                {mode === "login" ? "Commencer" : "S'identifier"}
               </button>
             </p>
           </div>
